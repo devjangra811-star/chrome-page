@@ -1,129 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Tab - Dr. Doom Battle</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-        body { background: #040d07; color: #fff; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative; }
-        #battle-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-        header, main, footer { position: relative; z-index: 10; }
-        header { display: flex; justify-content: flex-end; align-items: center; padding: 15px 20px; gap: 15px; font-size: 13px; }
-        header a { text-decoration: none; color: #e8eaed; text-shadow: 0 1px 4px #000; }
-        .icon-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-        .profile-pic { width: 32px; height: 32px; border-radius: 50%; background: #00c853; color: #000; display: flex; align-items: center; justify-content: center; font-weight: bold; box-shadow: 0 0 12px #00e676; }
-        .apps-menu { display: none; position: absolute; top: 65px; right: 20px; width: 290px; background: rgba(12, 22, 16, 0.95); border-radius: 20px; padding: 15px; grid-template-columns: repeat(3, 1fr); gap: 10px; z-index: 1000; border: 1px solid #00e676; }
-        .apps-menu.active { display: grid; }
-        .app-item { display: flex; flex-direction: column; align-items: center; padding: 10px 5px; border-radius: 12px; text-decoration: none; color: #e8eaed; font-size: 12px; }
-        .app-icon { font-size: 24px; margin-bottom: 5px; }
-        main { display: flex; flex-direction: column; align-items: center; margin-top: -20px; padding: 0 15px; }
-        .logo { font-size: 72px; font-weight: 600; letter-spacing: -2px; margin-bottom: 20px; user-select: none; text-shadow: 0 2px 15px #000; }
-        .logo span:nth-child(1), .logo span:nth-child(4) { color: #4285F4; }
-        .logo span:nth-child(2), .logo span:nth-child(6) { color: #EA4335; }
-        .logo span:nth-child(3) { color: #FBBC05; }
-        .logo span:nth-child(5) { color: #34A853; }
-        .search-container { width: 100%; max-width: 540px; height: 46px; border-radius: 24px; box-shadow: 0 0 18px rgba(0, 230, 118, 0.45); display: flex; align-items: center; padding: 0 16px; background: rgba(15, 25, 18, 0.85); border: 1px solid #00e676; }
-        .search-input { flex: 1; border: none; outline: none; font-size: 16px; margin-left: 10px; background: transparent; color: #fff; }
-        .quick-pills { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; justify-content: center; }
-        .pill-btn { padding: 8px 16px; border-radius: 20px; border: 1px solid rgba(0, 230, 118, 0.5); background: rgba(10, 24, 15, 0.85); color: #e8eaed; font-size: 13px; cursor: pointer; }
-        .pill-btn:active, .pill-btn:hover { background: #00e676; color: #000; }
-        .shortcuts { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; justify-content: center; max-width: 600px; }
-        .shortcut-item { width: 85px; height: 90px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; color: #fff; cursor: pointer; }
-        .shortcut-circle { width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); display: flex; align-items: center; justify-content: center; margin-bottom: 6px; font-size: 18px; font-weight: bold; }
-        .shortcut-title { font-size: 12px; text-shadow: 0 1px 4px #000; }
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; z-index: 2000; }
-        .modal-overlay.active { display: flex; }
-        .modal-box { background: #102016; color: #fff; border: 1px solid #00e676; padding: 24px; border-radius: 20px; width: 90%; max-width: 360px; text-align: center; }
-        .modal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0; }
-        .modal-card { display: flex; flex-direction: column; align-items: center; padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.08); text-decoration: none; color: #fff; font-weight: 500; }
-        .modal-card span { font-size: 26px; margin-bottom: 6px; }
-        .close-btn { padding: 8px 20px; border-radius: 20px; border: none; background: #00e676; color: #000; font-weight: bold; cursor: pointer; }
-        footer { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; }
-        .doom-tag { font-size: 11px; color: #00e676; font-weight: bold; }
-        .customize-btn { padding: 7px 14px; border-radius: 20px; border: 1px solid #00e676; background: rgba(0, 230, 118, 0.2); color: #00e676; font-size: 12px; font-weight: bold; cursor: pointer; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Superhero Hub</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:white;
+ min-height:100vh;
+ background:
+ radial-gradient(circle at 20% 35%,#1765a0 0%,transparent 30%),
+ radial-gradient(circle at 80% 30%,#7b160e 0%,transparent 30%),
+ linear-gradient(135deg,#050713,#10101d,#030308);
+}
+header{
+ padding:22px;text-align:center;
+ background:#0009;
+ border-bottom:1px solid #00d9ff;
+}
+h1{color:#00eaff;text-shadow:0 0 15px #00cfff}
+.hero{
+ text-align:center;padding:45px 15px;
+ background:linear-gradient(90deg,#0009,#0003,#0009);
+}
+.hero h2{font-size:32px;text-shadow:0 0 15px cyan}
+.search{
+ width:90%;max-width:500px;padding:15px;
+ border-radius:30px;border:2px solid cyan;
+ background:#111;color:white;font-size:16px;
+}
+.container{padding:20px;max-width:1000px;margin:auto}
+h3{color:#00eaff;border-bottom:1px solid #444;padding-bottom:10px}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+ gap:15px;
+}
+.card{
+ background:#171a2b;border:1px solid #343b5a;
+ border-radius:15px;padding:20px 10px;
+ text-align:center;text-decoration:none;color:white;
+ transition:.2s;
+}
+.card:hover{
+ transform:translateY(-5px);
+ border-color:#00eaff;
+ box-shadow:0 0 18px #00cfff66;
+}
+.card span{font-size:32px;display:block;margin-bottom:10px}
+footer{text-align:center;padding:25px;color:#aaa}
+</style>
 </head>
 <body>
-    <canvas id="battle-canvas"></canvas>
 
-    <header>
-        <a href="https://google.com">Gmail</a>
-        <a href="https://google.com">Images</a>
-        <div class="icon-btn" onclick="toggleApps()">⋮⋮⋮</div>
-        <div class="profile-pic">D</div>
-        <div class="apps-menu" id="apps-menu">
-            <a href="https://youtube.com" class="app-item"><div class="app-icon">▶️</div>YouTube</a>
-            <a href="https://google.com" class="app-item"><div class="app-icon">📍</div>Maps</a>
-            <a href="https://google.com" class="app-item"><div class="app-icon">📁</div>Drive</a>
-            <a href="https://google.com" class="app-item"><div class="app-icon">🌐</div>Translate</a>
-            <a href="https://google.com" class="app-item"><div class="app-icon">🖼️</div>Photos</a>
-            <a href="https://google.com" class="app-item"><div class="app-icon">🛍️</div>Play Store</a>
-        </div>
-    </header>
+<header>
+<h1>⚡ SUPERHERO HUB ⚡</h1>
+<p>YOUR APPS • YOUR GAMES • YOUR WORLD</p>
+</header>
 
-    <main>
-        <div class="logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
-        <form class="search-container" action="https://google.com" method="GET">
-            <span>🔍</span>
-            <input type="text" name="q" class="search-input" placeholder="Search Google or type a URL" autocomplete="off">
-        </form>
-        <div class="quick-pills">
-            <button class="pill-btn" onclick="toggleApps()">📱 All Apps</button>
-            <button class="pill-btn" onclick="openModal('music-modal')">🎵 Music</button>
-            <button class="pill-btn" onclick="openModal('games-modal')">🎮 Games</button>
-            <button class="pill-btn" onclick="bigBlast()">💥 Doom Blast</button>
-        </div>
-        <div class="shortcuts" id="shortcuts">
-            <a href="https://youtube.com" class="shortcut-item"><div class="shortcut-circle" style="color:red">▶</div><span class="shortcut-title">YouTube</span></a>
-            <a href="https://whatsapp.com" class="shortcut-item"><div class="shortcut-circle" style="color:green">W</div><span class="shortcut-title">WhatsApp</span></a>
-            <a href="https://instagram.com" class="shortcut-item"><div class="shortcut-circle" style="color:#E1306C">IG</div><span class="shortcut-title">Instagram</span></a>
-            <div class="shortcut-item" onclick="addShortcut()"><div class="shortcut-circle" style="color:#202124">+</div><span class="shortcut-title">Add shortcut</span></div>
-        </div>
-    </main>
+<section class="hero">
+<h2>⚔️ DOOM vs THUNDER ⚡</h2>
+<p>Enter The Ultimate Gaming Universe</p>
+<form action="https://www.google.com/search" method="GET">
+<input class="search" name="q" placeholder="🔍 Search anything on Google...">
+</form>
+</section>
 
-    <div class="modal-overlay" id="music-modal" onclick="if(event.target===this)closeModal('music-modal')">
-        <div class="modal-box">
-            <h3>🎵 Play Music</h3>
-            <div class="modal-grid">
-                <a href="https://youtube.com" class="modal-card"><span>▶️</span>YT Music</a>
-                <a href="https://spotify.com" class="modal-card"><span>🎧</span>Spotify</a>
-                <a href="https://jiosaavn.com" class="modal-card"><span>🎶</span>JioSaavn</a>
-                <a href="https://gaana.com" class="modal-card"><span>📻</span>Gaana</a>
-            </div>
-            <button class="close-btn" onclick="closeModal('music-modal')">Close</button>
-        </div>
-    </div>
+<div class="container">
+<h3>🌐 APPS</h3>
+<div class="grid">
+<a class="card" href="https://www.google.com"><span>🌐</span>Chrome / Google</a>
+<a class="card" href="https://www.youtube.com"><span>▶️</span>YouTube</a>
+<a class="card" href="https://www.instagram.com"><span>📸</span>Instagram</a>
+<a class="card" href="https://www.facebook.com"><span>📘</span>Facebook</a>
+<a class="card" href="https://www.whatsapp.com"><span>💬</span>WhatsApp</a>
+<a class="card" href="https://www.github.com"><span>💻</span>GitHub</a>
+</div>
 
-    <div class="modal-overlay" id="games-modal" onclick="if(event.target===this)closeModal('games-modal')">
-        <div class="modal-box">
-            <h3>🎮 Play Games</h3>
-            <div class="modal-grid">
-                <a href="https://poki.com" class="modal-card"><span>🕹️</span>Poki Games</a>
-                <a href="https://crazygames.com" class="modal-card"><span>🔥</span>CrazyGames</a>
-                <a href="https://g.co" class="modal-card"><span>🐍</span>Google Snake</a>
-                <a href="https://ludoking.com" class="modal-card"><span>🎲</span>Ludo King</a>
-            </div>
-            <button class="close-btn" onclick="closeModal('games-modal')">Close</button>
-        </div>
-    </div>
+<h3>🎮 GAMES</h3>
+<div class="grid">
+<a class="card" href="https://poki.com"><span>🎮</span>Poki Games</a>
+<a class="card" href="https://www.crazygames.com"><span>🕹️</span>Crazy Games</a>
+<a class="card" href="https://www.roblox.com"><span>🧱</span>Roblox</a>
+<a class="card" href="https://www.minecraft.net"><span>⛏️</span>Minecraft</a>
+<a class="card" href="https://www.crazygames.com/game/subway-surfers"><span>🏃</span>Subway Surfers</a>
+<a class="card" href="https://www.chess.com"><span>♟️</span>Chess</a>
+</div>
+</div>
 
-    <footer>
-        <div class="doom-tag">⚡ DR. DOOM LIVE BATTLE</div>
-        <button class="customize-btn" onclick="bigBlast()">💥 Attack</button>
-    </footer>
+<footer>
+⚡ POWERED BY SUPERHERO HUB ⚡
+</footer>
 
-    <script>
-        function toggleApps() { document.getElementById("apps-menu").classList.toggle("active"); }
-        function openModal(id) { document.getElementById(id).classList.add("active"); }
-        function closeModal(id) { document.getElementById(id).classList.remove("active"); }
-        function addShortcut() {
-            var name = prompt("Shortcut ka naam:");
-            if (!name) return;
-            var url = prompt("Website link (jaise https://amazon.in):");
-            if (!url) return;
-            if (url.indexOf("http") !== 0) url = "https://" + url;
-            var box = document.getElementById("shortcuts");
-            var a = document.createElement("a");
-            a.href = url;
-            a.className = "shortcut-item";
+</body>
+</html>
