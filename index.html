@@ -3,126 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Tab - Dr. Doom Battle</title>
+    <title>New Tab - Dr. Doom Fight</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-        body { 
-            background: radial-gradient(circle at 50% 40%, #0d2b18 0%, #030805 100%); 
-            color: #ffffff; 
-            height: 100vh; 
-            display: flex; 
-            flex-direction: column; 
-            justify-content: space-between; 
-            overflow: hidden;
-            position: relative;
-        }
-
-        /* Background Dr. Doom Character Layer */
-        .doom-character-bg {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -48%);
-            width: 100%;
-            max-width: 520px;
-            height: 85vh;
-            z-index: 1;
-            pointer-events: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: doomHover 3s ease-in-out infinite;
-        }
-
-        @keyframes doomHover {
-            0%, 100% { transform: translate(-50%, -48%) scale(1); }
-            50% { transform: translate(-50%, -51%) scale(1.03); }
-        }
-
-        /* Cape wave animation */
-        .doom-cape {
-            transform-origin: top center;
-            animation: capeWave 2.5s ease-in-out infinite alternate;
-        }
-
-        @keyframes capeWave {
-            0% { transform: skewX(-2deg) scaleY(1); }
-            100% { transform: skewX(2deg) scaleY(1.04); }
-        }
-
-        /* Glowing Eyes & Hands */
-        .doom-glow {
-            animation: powerPulse 1.2s ease-in-out infinite alternate;
-        }
-
-        @keyframes powerPulse {
-            0% { filter: drop-shadow(0 0 6px #00e676); opacity: 0.85; }
-            100% { filter: drop-shadow(0 0 22px #00ff66); opacity: 1; }
-        }
-
-        /* Live Fight Lightning & Blasts Canvas */
-        #fight-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 2;
-        }
-
+        body { background: #040d07; color: #fff; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative; }
+        #battle-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
         header, main, footer { position: relative; z-index: 10; }
-
         header { display: flex; justify-content: flex-end; align-items: center; padding: 15px 20px; gap: 15px; font-size: 13px; }
         header a { text-decoration: none; color: #e8eaed; text-shadow: 0 1px 4px #000; }
-        .icon-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff; }
+        .icon-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
         .profile-pic { width: 32px; height: 32px; border-radius: 50%; background: #00c853; color: #000; display: flex; align-items: center; justify-content: center; font-weight: bold; box-shadow: 0 0 12px #00e676; }
-        
-        .apps-menu { display: none; position: absolute; top: 65px; right: 20px; width: 300px; background: rgba(12, 22, 16, 0.95); color: #fff; border-radius: 20px; box-shadow: 0 4px 25px rgba(0, 230, 118, 0.4); padding: 15px; grid-template-columns: repeat(3, 1fr); gap: 10px; z-index: 1000; border: 1px solid #00e676; }
+        .apps-menu { display: none; position: absolute; top: 65px; right: 20px; width: 290px; background: rgba(12, 22, 16, 0.95); border-radius: 20px; padding: 15px; grid-template-columns: repeat(3, 1fr); gap: 10px; z-index: 1000; border: 1px solid #00e676; }
         .apps-menu.active { display: grid; }
         .app-item { display: flex; flex-direction: column; align-items: center; padding: 10px 5px; border-radius: 12px; text-decoration: none; color: #e8eaed; font-size: 12px; }
         .app-icon { font-size: 24px; margin-bottom: 5px; }
-
         main { display: flex; flex-direction: column; align-items: center; margin-top: -20px; padding: 0 15px; }
-        .logo { font-size: 68px; font-weight: 600; letter-spacing: -2px; margin-bottom: 20px; user-select: none; text-shadow: 0 2px 15px rgba(0,0,0,0.9); }
+        .logo { font-size: 68px; font-weight: 600; letter-spacing: -2px; margin-bottom: 20px; user-select: none; text-shadow: 0 2px 15px #000; }
         .logo span:nth-child(1), .logo span:nth-child(4) { color: #4285F4; }
         .logo span:nth-child(2), .logo span:nth-child(6) { color: #EA4335; }
         .logo span:nth-child(3) { color: #FBBC05; }
         .logo span:nth-child(5) { color: #34A853; }
-
-        .search-container { 
-            width: 100%; 
-            max-width: 540px; 
-            height: 46px; 
-            border-radius: 24px; 
-            box-shadow: 0 0 18px rgba(0, 230, 118, 0.4); 
-            display: flex; 
-            align-items: center; 
-            padding: 0 16px; 
-            background: rgba(15, 25, 18, 0.85); 
-            border: 1px solid #00e676;
-        }
+        .search-container { width: 100%; max-width: 540px; height: 46px; border-radius: 24px; box-shadow: 0 0 18px rgba(0, 230, 118, 0.45); display: flex; align-items: center; padding: 0 16px; background: rgba(15, 25, 18, 0.85); border: 1px solid #00e676; }
         .search-input { flex: 1; border: none; outline: none; font-size: 16px; margin-left: 10px; background: transparent; color: #fff; }
-        .search-input::placeholder { color: #a5d6a7; }
-        
         .quick-pills { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; justify-content: center; }
-        .pill-btn { 
-            padding: 8px 16px; 
-            border-radius: 20px; 
-            border: 1px solid rgba(0, 230, 118, 0.5); 
-            background: rgba(10, 24, 15, 0.85); 
-            color: #e8eaed; 
-            font-size: 13px; 
-            font-weight: 500; 
-            cursor: pointer; 
-        }
-        .pill-btn:active, .pill-btn:hover { background: #00e676; color: #000; box-shadow: 0 0 15px #00e676; }
-
+        .pill-btn { padding: 8px 16px; border-radius: 20px; border: 1px solid rgba(0, 230, 118, 0.5); background: rgba(10, 24, 15, 0.85); color: #e8eaed; font-size: 13px; cursor: pointer; }
+        .pill-btn:active, .pill-btn:hover { background: #00e676; color: #000; }
         .shortcuts { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; justify-content: center; max-width: 600px; }
         .shortcut-item { width: 85px; height: 90px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; color: #fff; cursor: pointer; }
         .shortcut-circle { width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); display: flex; align-items: center; justify-content: center; margin-bottom: 6px; font-size: 18px; font-weight: bold; }
         .shortcut-title { font-size: 12px; text-shadow: 0 1px 4px #000; }
-
         .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; z-index: 2000; }
         .modal-overlay.active { display: flex; }
         .modal-box { background: #102016; color: #fff; border: 1px solid #00e676; padding: 24px; border-radius: 20px; width: 90%; max-width: 360px; text-align: center; }
@@ -130,55 +39,90 @@
         .modal-card { display: flex; flex-direction: column; align-items: center; padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.08); text-decoration: none; color: #fff; font-weight: 500; }
         .modal-card span { font-size: 26px; margin-bottom: 6px; }
         .close-btn { padding: 8px 20px; border-radius: 20px; border: none; background: #00e676; color: #000; font-weight: bold; cursor: pointer; }
-        
         footer { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; }
-        .doom-tag { font-size: 11px; color: #00e676; letter-spacing: 1px; font-weight: bold; }
+        .doom-tag { font-size: 11px; color: #00e676; font-weight: bold; }
         .customize-btn { padding: 7px 14px; border-radius: 20px; border: 1px solid #00e676; background: rgba(0, 230, 118, 0.2); color: #00e676; font-size: 12px; font-weight: bold; cursor: pointer; }
     </style>
 </head>
 <body>
-    <!-- Full-Body Dr. Doom Battle Character (Built-in Vector Graphic) -->
-    <div class="doom-character-bg">
-        <svg viewBox="0 0 400 500" width="100%" height="100%" xmlns="http://w3.org">
-            <defs>
-                <radialGradient id="auraGrad" cx="50%" cy="45%" r="50%">
-                    <stop offset="0%" stop-color="#00e676" stop-opacity="0.35"/>
-                    <stop offset="100%" stop-color="#00e676" stop-opacity="0"/>
-                </radialGradient>
-                <linearGradient id="armorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#90a4ae"/>
-                    <stop offset="50%" stop-color="#455a64"/>
-                    <stop offset="100%" stop-color="#263238"/>
-                </linearGradient>
-                <linearGradient id="cloakGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#1b5e20"/>
-                    <stop offset="100%" stop-color="#07210b"/>
-                </linearGradient>
-            </defs>
+    <canvas id="battle-canvas"></canvas>
 
-            <!-- Background Green Energy Aura -->
-            <circle cx="200" cy="220" r="180" fill="url(#auraGrad)" class="doom-glow"/>
+    <header>
+        <a href="https://google.com">Gmail</a>
+        <a href="https://google.com">Images</a>
+        <div class="icon-btn" onclick="toggleApps()">⋮⋮⋮</div>
+        <div class="profile-pic">D</div>
+        <div class="apps-menu" id="apps-menu">
+            <a href="https://youtube.com" class="app-item"><div class="app-icon">▶️</div>YouTube</a>
+            <a href="https://google.com" class="app-item"><div class="app-icon">📍</div>Maps</a>
+            <a href="https://google.com" class="app-item"><div class="app-icon">📁</div>Drive</a>
+            <a href="https://google.com" class="app-item"><div class="app-icon">🌐</div>Translate</a>
+            <a href="https://google.com" class="app-item"><div class="app-icon">🖼️</div>Photos</a>
+            <a href="https://google.com" class="app-item"><div class="app-icon">🛍️</div>Play Store</a>
+        </div>
+    </header>
 
-            <!-- Flowing Green Cape -->
-            <path class="doom-cape" d="M120 130 Q70 280 40 460 L360 460 Q330 280 280 130 Z" fill="url(#cloakGrad)" stroke="#0d3b14" stroke-width="3"/>
+    <main>
+        <div class="logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
+        <form class="search-container" action="https://google.com" method="GET">
+            <span>🔍</span>
+            <input type="text" name="q" class="search-input" placeholder="Search Google or type a URL" autocomplete="off">
+        </form>
+        <div class="quick-pills">
+            <button class="pill-btn" onclick="toggleApps()">📱 All Apps</button>
+            <button class="pill-btn" onclick="openModal('music-modal')">🎵 Music</button>
+            <button class="pill-btn" onclick="openModal('games-modal')">🎮 Games</button>
+            <button class="pill-btn" onclick="bigBlast()">💥 Doom Blast</button>
+        </div>
+        <div class="shortcuts" id="shortcuts">
+            <a href="https://youtube.com" class="shortcut-item"><div class="shortcut-circle" style="color:red">▶</div><span class="shortcut-title">YouTube</span></a>
+            <a href="https://whatsapp.com" class="shortcut-item"><div class="shortcut-circle" style="color:green">W</div><span class="shortcut-title">WhatsApp</span></a>
+            <a href="https://instagram.com" class="shortcut-item"><div class="shortcut-circle" style="color:#E1306C">IG</div><span class="shortcut-title">Instagram</span></a>
+            <div class="shortcut-item" onclick="addShortcut()"><div class="shortcut-circle" style="color:#202124">+</div><span class="shortcut-title">Add shortcut</span></div>
+        </div>
+    </main>
 
-            <!-- Armored Torso & Tunic -->
-            <path d="M135 140 L265 140 L255 320 L145 320 Z" fill="#14471b" stroke="#0b290f" stroke-width="2"/>
-            <!-- Chest Armor Plate -->
-            <path d="M145 140 L255 140 L245 215 L200 235 L155 215 Z" fill="url(#armorGrad)" stroke="#37474f" stroke-width="2"/>
-            <!-- Gold Cloak Clasps -->
-            <circle cx="152" cy="152" r="10" fill="#ffb300" stroke="#ff6f00" stroke-width="2"/>
-            <circle cx="248" cy="152" r="10" fill="#ffb300" stroke="#ff6f00" stroke-width="2"/>
-            <!-- Belt -->
-            <rect x="145" y="265" width="110" height="16" fill="#3e2723"/>
-            <rect x="188" y="262" width="24" height="22" rx="3" fill="#ffb300"/>
+    <div class="modal-overlay" id="music-modal" onclick="if(event.target===this)closeModal('music-modal')">
+        <div class="modal-box">
+            <h3>🎵 Play Music</h3>
+            <div class="modal-grid">
+                <a href="https://youtube.com" class="modal-card"><span>▶️</span>YT Music</a>
+                <a href="https://spotify.com" class="modal-card"><span>🎧</span>Spotify</a>
+                <a href="https://jiosaavn.com" class="modal-card"><span>🎶</span>JioSaavn</a>
+                <a href="https://gaana.com" class="modal-card"><span>📻</span>Gaana</a>
+            </div>
+            <button class="close-btn" onclick="closeModal('music-modal')">Close</button>
+        </div>
+    </div>
 
-            <!-- Left Arm Raised (Shooting Energy) -->
-            <path d="M135 145 L75 185 L45 155 L65 135 L95 155 L135 135 Z" fill="url(#armorGrad)"/>
-            <!-- Left Hand Energy Blast Orb -->
-            <circle cx="48" cy="142" r="24" fill="#00e676" opacity="0.5" class="doom-glow"/>
-            <circle cx="48" cy="142" r="11" fill="#ffffff" class="doom-glow"/>
+    <div class="modal-overlay" id="games-modal" onclick="if(event.target===this)closeModal('games-modal')">
+        <div class="modal-box">
+            <h3>🎮 Play Games</h3>
+            <div class="modal-grid">
+                <a href="https://poki.com" class="modal-card"><span>🕹️</span>Poki Games</a>
+                <a href="https://crazygames.com" class="modal-card"><span>🔥</span>CrazyGames</a>
+                <a href="https://g.co" class="modal-card"><span>🐍</span>Google Snake</a>
+                <a href="https://ludoking.com" class="modal-card"><span>🎲</span>Ludo King</a>
+            </div>
+            <button class="close-btn" onclick="closeModal('games-modal')">Close</button>
+        </div>
+    </div>
 
-            <!-- Right Arm Extended (Fighting Stance) -->
-            <path d="M265 145 L325 185 L355 155 L335 135 L305 155 L265 135 Z" fill="url(#armorGrad)"/>
-            <!-- Right Hand Energy Blast Orb -->
+    <footer>
+        <div class="doom-tag">⚡ DR. DOOM LIVE BATTLE</div>
+        <button class="customize-btn" onclick="bigBlast()">💥 Attack</button>
+    </footer>
+
+    <script>
+        function toggleApps() { document.getElementById("apps-menu").classList.toggle("active"); }
+        function openModal(id) { document.getElementById(id).classList.add("active"); }
+        function closeModal(id) { document.getElementById(id).classList.remove("active"); }
+        function addShortcut() {
+            const name = prompt("Shortcut ka naam:");
+            if (!name) return;
+            let url = prompt("Website link (jaise https://amazon.in):");
+            if (!url) return;
+            if (!url.startsWith("http")) url = "https://" + url;
+            const box = document.getElementById("shortcuts");
+            const a = document.createElement("a");
+            a.href = url; a.className = "shortcut-item";
