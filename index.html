@@ -5,296 +5,132 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>New Tab</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-        }
-
-        body {
-            background-color: #ffffff;
-            color: #202124;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            overflow: hidden;
-        }
-
-        /* Top Navigation Bar */
-        header {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            padding: 15px 20px;
-            gap: 15px;
-            font-size: 13px;
-        }
-
-        header a {
-            text-decoration: none;
-            color: #202124;
-        }
-
-        header a:hover {
-            text-decoration: underline;
-        }
-
-        .icon-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .icon-btn:hover {
-            background-color: #f1f3f4;
-        }
-
-        .profile-pic {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background-color: #1a73e8;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 15px;
-            cursor: pointer;
-        }
-
-        /* Main Center Section */
-        main {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin-top: -80px;
-        }
-
-        /* Google Logo */
-        .logo {
-            font-size: 85px;
-            font-weight: 500;
-            letter-spacing: -3px;
-            margin-bottom: 30px;
-            user-select: none;
-        }
-        .logo span:nth-child(1) { color: #4285F4; }
-        .logo span:nth-child(2) { color: #EA4335; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #fff; color: #202124; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; }
+        header { display: flex; justify-content: flex-end; align-items: center; padding: 15px 20px; gap: 15px; font-size: 13px; position: relative; }
+        header a { text-decoration: none; color: inherit; }
+        .icon-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .icon-btn:hover { background: rgba(128,128,128,0.15); }
+        .profile-pic { width: 32px; height: 32px; border-radius: 50%; background: #1a73e8; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .apps-menu { display: none; position: absolute; top: 65px; right: 20px; width: 300px; background: #fff; color: #202124; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); padding: 15px; grid-template-columns: repeat(3, 1fr); gap: 10px; z-index: 1000; border: 1px solid #ddd; }
+        .apps-menu.active { display: grid; }
+        .app-item { display: flex; flex-direction: column; align-items: center; padding: 10px 5px; border-radius: 12px; text-decoration: none; color: #202124; font-size: 12px; }
+        .app-item:hover { background: #f1f3f4; }
+        .app-icon { font-size: 24px; margin-bottom: 5px; }
+        main { display: flex; flex-direction: column; align-items: center; margin-top: -50px; padding: 0 15px; }
+        .logo { font-size: 80px; font-weight: 500; letter-spacing: -3px; margin-bottom: 25px; user-select: none; }
+        .logo span:nth-child(1), .logo span:nth-child(4) { color: #4285F4; }
+        .logo span:nth-child(2), .logo span:nth-child(6) { color: #EA4335; }
         .logo span:nth-child(3) { color: #FBBC05; }
-        .logo span:nth-child(4) { color: #4285F4; }
         .logo span:nth-child(5) { color: #34A853; }
-        .logo span:nth-child(6) { color: #EA4335; }
-
-        /* Search Box */
-        .search-container {
-            width: 100%;
-            max-width: 560px;
-            height: 46px;
-            border-radius: 24px;
-            box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
-            display: flex;
-            align-items: center;
-            padding: 0 16px;
-            background: #fff;
-            transition: box-shadow 0.2s;
-        }
-
-        .search-container:hover, .search-container:focus-within {
-            box-shadow: 0 2px 8px rgba(32, 33, 36, 0.35);
-        }
-
-        .search-icon {
-            width: 20px;
-            height: 20px;
-            fill: #5f6368;
-            margin-right: 12px;
-        }
-
-        .search-input {
-            flex: 1;
-            border: none;
-            outline: none;
-            font-size: 16px;
-            color: #202124;
-        }
-
-        .search-input::placeholder {
-            color: #5f6368;
-        }
-
-        .right-icons {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .right-icons svg {
-            width: 24px;
-            height: 24px;
-            cursor: pointer;
-        }
-
-        /* Shortcuts Grid */
-        .shortcuts {
-            display: flex;
-            gap: 16px;
-            margin-top: 28px;
-            flex-wrap: wrap;
-            justify-content: center;
-            max-width: 580px;
-        }
-
-        .shortcut-item {
-            width: 104px;
-            height: 104px;
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            color: #202124;
-            transition: background 0.2s;
-            cursor: pointer;
-        }
-
-        .shortcut-item:hover {
-            background-color: #f1f3f4;
-        }
-
-        .shortcut-circle {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background-color: #f1f3f4;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 12px;
-            font-size: 20px;
-            font-weight: bold;
-        }
-
-        .shortcut-title {
-            font-size: 13px;
-            max-width: 88px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* Bottom Customize Button */
-        footer {
-            display: flex;
-            justify-content: flex-end;
-            padding: 16px 20px;
-        }
-
-        .customize-btn {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            border-radius: 20px;
-            border: none;
-            background-color: #e8f0fe;
-            color: #1967d2;
-            font-size: 13px;
-            font-weight: 500;
-            cursor: pointer;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
-            transition: background 0.2s;
-        }
-
-        .customize-btn:hover {
-            background-color: #d2e3fc;
-        }
+        .search-container { width: 100%; max-width: 560px; height: 46px; border-radius: 24px; box-shadow: 0 1px 6px rgba(32,33,36,0.28); display: flex; align-items: center; padding: 0 16px; background: #fff; }
+        .search-input { flex: 1; border: none; outline: none; font-size: 16px; margin-left: 10px; }
+        .quick-pills { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; justify-content: center; }
+        .pill-btn { padding: 8px 18px; border-radius: 20px; border: 1px solid #dadce0; background: #f8f9fa; color: #3c4043; font-size: 14px; font-weight: 500; cursor: pointer; }
+        .pill-btn:hover { background: #e8f0fe; color: #1967d2; }
+        .shortcuts { display: flex; gap: 14px; margin-top: 24px; flex-wrap: wrap; justify-content: center; max-width: 600px; }
+        .shortcut-item { width: 100px; height: 100px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; color: inherit; cursor: pointer; }
+        .shortcut-item:hover { background: rgba(128,128,128,0.12); }
+        .shortcut-circle { width: 48px; height: 48px; border-radius: 50%; background: #f1f3f4; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; font-size: 20px; font-weight: bold; }
+        .shortcut-title { font-size: 13px; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 2000; }
+        .modal-overlay.active { display: flex; }
+        .modal-box { background: #fff; color: #202124; padding: 24px; border-radius: 20px; width: 90%; max-width: 360px; text-align: center; }
+        .modal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0; }
+        .modal-card { display: flex; flex-direction: column; align-items: center; padding: 14px; border-radius: 12px; background: #f1f3f4; text-decoration: none; color: #202124; font-weight: 500; }
+        .modal-card span { font-size: 26px; margin-bottom: 6px; }
+        .close-btn { padding: 8px 20px; border-radius: 20px; border: none; background: #1a73e8; color: #fff; cursor: pointer; }
+        footer { display: flex; justify-content: flex-end; padding: 16px 20px; }
+        .customize-btn { padding: 8px 16px; border-radius: 20px; border: none; background: #e8f0fe; color: #1967d2; font-weight: 500; cursor: pointer; }
     </style>
 </head>
 <body>
-
-    <!-- Top Header -->
     <header>
         <a href="https://google.com">Gmail</a>
         <a href="https://google.com">Images</a>
-        <div class="icon-btn" title="Google apps">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="#5f6368">
-                <path d="M6,8c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM12,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM6,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM6,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM12,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM16,6c0,1.1 0.9,2 2,2s2,-0.9 2,-2 -0.9,-2 -2,-2 -2,0.9 -2,2zM12,8c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM18,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM18,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2z"/>
-            </svg>
+        <div class="icon-btn" onclick="toggleApps()">⋮⋮⋮</div>
+        <div class="profile-pic">D</div>
+        <div class="apps-menu" id="apps-menu">
+            <a href="https://youtube.com" class="app-item"><div class="app-icon">▶️</div>YouTube</a>
+            <a href="https://google.com" class="app-item"><div class="app-icon">📍</div>Maps</a>
+            <a href="https://google.com" class="app-item"><div class="app-icon">📁</div>Drive</a>
+            <a href="https://google.com" class="app-item"><div class="app-icon">🌐</div>Translate</a>
+            <a href="https://google.com" class="app-item"><div class="app-icon">🖼️</div>Photos</a>
+            <a href="https://google.com" class="app-item"><div class="app-icon">🛍️</div>Play Store</a>
         </div>
-        <div class="profile-pic" title="Google Account">A</div>
     </header>
 
-    <!-- Center Content -->
     <main>
-        <div class="logo">
-            <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
-        </div>
-
+        <div class="logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
         <form class="search-container" action="https://google.com" method="GET">
-            <svg class="search-icon" viewBox="0 0 24 24">
-                <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-            </svg>
-            <input type="text" name="q" class="search-input" placeholder="Search Google or type a URL" autocomplete="off" autofocus>
-            <div class="right-icons">
-                <!-- Mic Icon -->
-                <svg viewBox="0 0 24 24" title="Search by voice">
-                    <path fill="#4285f4" d="m12 15c1.66 0 3-1.31 3-2.97v-7.02c0-1.66-1.34-3.01-3-3.01s-3 1.34-3 3.01v7.02c0 1.66 1.34 2.97 3 2.97z"/>
-                    <path fill="#34a853" d="m11 18.08h2v3.92h-2z"/>
-                    <path fill="#fbbc05" d="m7.05 16.87c-1.27-1.33-2.05-2.83-2.05-4.87h2c0 1.45 0.56 2.42 1.47 3.38v0.32l-1.15 1.18z"/>
-                    <path fill="#ea4335" d="m12 16.93a4.97 5.25 0 0 1 -3.54 -1.55l-1.41 1.49c1.26 1.34 3.02 2.13 4.95 2.13 3.87 0 6.99-2.92 6.99-7h-1.99c0 2.92-2.24 4.93-5 4.93z"/>
-                </svg>
-                <!-- Lens Icon -->
-                <svg viewBox="0 0 24 24" title="Search by image">
-                    <circle fill="#34a853" cx="12" cy="13" r="3"/>
-                    <path fill="#4285f4" d="M18 6h-2.17L14 4h-4L8.17 6H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H6V8h12v10z"/>
-                </svg>
-            </div>
+            <span>🔍</span>
+            <input type="text" name="q" class="search-input" placeholder="Search Google or type a URL" autocomplete="off">
         </form>
 
-        <!-- Shortcuts -->
-        <div class="shortcuts" id="shortcuts-container">
-            <a href="https://youtube.com" class="shortcut-item">
-                <div class="shortcut-circle" style="color: #FF0000;">▶</div>
-                <span class="shortcut-title">YouTube</span>
-            </a>
-            <a href="https://whatsapp.com" class="shortcut-item">
-                <div class="shortcut-circle" style="color: #25D366;">W</div>
-                <span class="shortcut-title">WhatsApp</span>
-            </a>
-            <a href="https://instagram.com" class="shortcut-item">
-                <div class="shortcut-circle" style="color: #E1306C;">IG</div>
-                <span class="shortcut-title">Instagram</span>
-            </a>
-            <div class="shortcut-item" onclick="addShortcut()">
-                <div class="shortcut-circle" style="font-weight: normal; font-size: 24px;">+</div>
-                <span class="shortcut-title">Add shortcut</span>
-            </div>
+        <div class="quick-pills">
+            <button class="pill-btn" onclick="toggleApps()">📱 All Apps</button>
+            <button class="pill-btn" onclick="openModal('music-modal')">🎵 Music</button>
+            <button class="pill-btn" onclick="openModal('games-modal')">🎮 Games</button>
+        </div>
+
+        <div class="shortcuts" id="shortcuts">
+            <a href="https://youtube.com" class="shortcut-item"><div class="shortcut-circle" style="color:red">▶</div><span class="shortcut-title">YouTube</span></a>
+            <a href="https://whatsapp.com" class="shortcut-item"><div class="shortcut-circle" style="color:green">W</div><span class="shortcut-title">WhatsApp</span></a>
+            <a href="https://instagram.com" class="shortcut-item"><div class="shortcut-circle" style="color:#E1306C">IG</div><span class="shortcut-title">Instagram</span></a>
+            <div class="shortcut-item" onclick="addShortcut()"><div class="shortcut-circle">+</div><span class="shortcut-title">Add shortcut</span></div>
         </div>
     </main>
 
-    <!-- Bottom Footer -->
-    <footer>
-        <button class="customize-btn" onclick="toggleTheme()">
-            <span>✎</span> Customize Chrome
-        </button>
-    </footer>
+    <div class="modal-overlay" id="music-modal" onclick="if(event.target===this)closeModal('music-modal')">
+        <div class="modal-box">
+            <h3>🎵 Play Music</h3>
+            <div class="modal-grid">
+                <a href="https://youtube.com" class="modal-card"><span>▶️</span>YT Music</a>
+                <a href="https://spotify.com" class="modal-card"><span>🎧</span>Spotify</a>
+                <a href="https://jiosaavn.com" class="modal-card"><span>🎶</span>JioSaavn</a>
+                <a href="https://gaana.com" class="modal-card"><span>📻</span>Gaana</a>
+            </div>
+            <button class="close-btn" onclick="closeModal('music-modal')">Close</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="games-modal" onclick="if(event.target===this)closeModal('games-modal')">
+        <div class="modal-box">
+            <h3>🎮 Play Games</h3>
+            <div class="modal-grid">
+                <a href="https://poki.com" class="modal-card"><span>🕹️</span>Poki Games</a>
+                <a href="https://crazygames.com" class="modal-card"><span>🔥</span>CrazyGames</a>
+                <a href="https://g.co" class="modal-card"><span>🐍</span>Google Snake</a>
+                <a href="https://ludoking.com" class="modal-card"><span>🎲</span>Ludo King</a>
+            </div>
+            <button class="close-btn" onclick="closeModal('games-modal')">Close</button>
+        </div>
+    </div>
+
+    <footer><button class="customize-btn" onclick="toggleTheme()">✎ Dark / Light Mode</button></footer>
 
     <script>
-        // Naya Shortcut add karne ka function
+        function toggleApps() { document.getElementById("apps-menu").classList.toggle("active"); }
+        function openModal(id) { document.getElementById(id).classList.add("active"); }
+        function closeModal(id) { document.getElementById(id).classList.remove("active"); }
         function addShortcut() {
-            const name = prompt("Shortcut ka naam likhein:");
+            const name = prompt("Shortcut ka naam:");
             if (!name) return;
-            let url = prompt("Website ka URL likhein (jaise https://example.com):");
+            let url = prompt("Website link (jaise https://amazon.in):");
             if (!url) return;
-            if (!url.startsWith("http")) {
-                url = "https://" + url;
-            }
+            if (!url.startsWith("http")) url = "https://" + url;
+            const box = document.getElementById("shortcuts");
+            const a = document.createElement("a");
+            a.href = url; a.className = "shortcut-item";
+            a.innerHTML = `<div class="shortcut-circle" style="color:#1a73e8">${name[0].toUpperCase()}</div><span class="shortcut-title">${name}</span>`;
+            box.insertBefore(a, box.lastElementChild);
+        }
+        let dark = false;
+        function toggleTheme() {
+            dark = !dark;
+            document.body.style.background = dark ? "#202124" : "#fff";
+            document.body.style.color = dark ? "#e8eaed" : "#202124";
+        }
+    </script>
+</body>
+</html>
