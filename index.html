@@ -3,135 +3,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Tab - Doom Edition</title>
+    <title>New Tab - Dr. Doom Battle Edition</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
         body { 
-            background: #fff; 
-            color: #202124; 
+            background: #030a05; 
+            color: #ffffff; 
             height: 100vh; 
             display: flex; 
             flex-direction: column; 
             justify-content: space-between; 
             overflow: hidden;
-            transition: background 0.5s ease, color 0.5s ease;
             position: relative;
         }
 
-        #doom-canvas {
+        /* Fullscreen Background GIF/Image Layer */
+        .doom-bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Yahan aap kisi bhi Dr. Doom fight GIF/image ka link daal sakte hain */
+            background: url('https://giphy.com') center/cover no-repeat;
+            opacity: 0.45;
+            z-index: 0;
+            filter: contrast(1.2) saturate(1.3);
+        }
+
+        /* Dark Vignette taaki Google search aur icons saaf dikhein */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(5, 20, 10, 0.35) 0%, rgba(0, 0, 0, 0.85) 100%);
+            z-index: 1;
+        }
+
+        /* Live Fight Energy & Lightning Canvas */
+        #fight-canvas {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 0;
+            z-index: 2;
         }
 
         header, main, footer { position: relative; z-index: 10; }
 
         header { display: flex; justify-content: flex-end; align-items: center; padding: 15px 20px; gap: 15px; font-size: 13px; }
-        header a { text-decoration: none; color: inherit; }
-        .icon-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-        .icon-btn:hover { background: rgba(128,128,128,0.15); }
-        .profile-pic { width: 32px; height: 32px; border-radius: 50%; background: #1b5e20; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; box-shadow: 0 0 10px rgba(0, 255, 102, 0.5); }
+        header a { text-decoration: none; color: #e8eaed; text-shadow: 0 1px 4px #000; }
+        header a:hover { text-decoration: underline; }
+        .icon-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff; }
+        .icon-btn:hover { background: rgba(0, 230, 118, 0.2); }
+        .profile-pic { width: 32px; height: 32px; border-radius: 50%; background: #00c853; color: #000; display: flex; align-items: center; justify-content: center; font-weight: bold; box-shadow: 0 0 12px #00e676; }
         
-        .apps-menu { display: none; position: absolute; top: 65px; right: 20px; width: 300px; background: #fff; color: #202124; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); padding: 15px; grid-template-columns: repeat(3, 1fr); gap: 10px; z-index: 1000; border: 1px solid #ddd; }
+        .apps-menu { display: none; position: absolute; top: 65px; right: 20px; width: 300px; background: rgba(15, 25, 18, 0.95); color: #fff; border-radius: 20px; box-shadow: 0 4px 25px rgba(0, 230, 118, 0.3); padding: 15px; grid-template-columns: repeat(3, 1fr); gap: 10px; z-index: 1000; border: 1px solid #00e676; backdrop-filter: blur(8px); }
         .apps-menu.active { display: grid; }
-        .app-item { display: flex; flex-direction: column; align-items: center; padding: 10px 5px; border-radius: 12px; text-decoration: none; color: #202124; font-size: 12px; }
-        .app-item:hover { background: #f1f3f4; }
+        .app-item { display: flex; flex-direction: column; align-items: center; padding: 10px 5px; border-radius: 12px; text-decoration: none; color: #e8eaed; font-size: 12px; }
+        .app-item:hover { background: rgba(0, 230, 118, 0.2); }
         .app-icon { font-size: 24px; margin-bottom: 5px; }
 
-        main { display: flex; flex-direction: column; align-items: center; margin-top: -50px; padding: 0 15px; }
-        .logo { font-size: 80px; font-weight: 500; letter-spacing: -3px; margin-bottom: 25px; user-select: none; transition: text-shadow 0.4s ease; }
+        main { display: flex; flex-direction: column; align-items: center; margin-top: -40px; padding: 0 15px; }
+        .logo { font-size: 80px; font-weight: 600; letter-spacing: -3px; margin-bottom: 25px; user-select: none; text-shadow: 0 0 20px rgba(0, 230, 118, 0.6); }
         .logo span:nth-child(1), .logo span:nth-child(4) { color: #4285F4; }
         .logo span:nth-child(2), .logo span:nth-child(6) { color: #EA4335; }
         .logo span:nth-child(3) { color: #FBBC05; }
         .logo span:nth-child(5) { color: #34A853; }
 
-        body.doom-active .logo span { color: #00e676 !important; text-shadow: 0 0 15px rgba(0, 230, 118, 0.7); }
-
-        .search-container { width: 100%; max-width: 560px; height: 46px; border-radius: 24px; box-shadow: 0 1px 6px rgba(32,33,36,0.28); display: flex; align-items: center; padding: 0 16px; background: #fff; transition: box-shadow 0.4s ease, border 0.4s ease; }
-        body.doom-active .search-container { box-shadow: 0 0 18px rgba(0, 230, 118, 0.6); border: 1px solid #00e676; }
-        
-        .search-input { flex: 1; border: none; outline: none; font-size: 16px; margin-left: 10px; background: transparent; }
+        .search-container { 
+            width: 100%; 
+            max-width: 560px; 
+            height: 48px; 
+            border-radius: 24px; 
+            box-shadow: 0 0 20px rgba(0, 230, 118, 0.35); 
+            display: flex; 
+            align-items: center; 
+            padding: 0 18px; 
+            background: rgba(20, 30, 24, 0.85); 
+            border: 1px solid rgba(0, 230, 118, 0.5);
+            backdrop-filter: blur(6px);
+        }
+        .search-input { flex: 1; border: none; outline: none; font-size: 16px; margin-left: 10px; background: transparent; color: #fff; }
+        .search-input::placeholder { color: #a5d6a7; }
         
         .quick-pills { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; justify-content: center; }
-        .pill-btn { padding: 8px 18px; border-radius: 20px; border: 1px solid #dadce0; background: #f8f9fa; color: #3c4043; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.3s ease; }
-        .pill-btn:hover { background: #e8f0fe; color: #1967d2; }
-        body.doom-active .pill-btn { background: #112216; color: #00e676; border-color: #00e676; }
-        body.doom-active .pill-btn:hover { background: #00e676; color: #000; box-shadow: 0 0 12px #00e676; }
+        .pill-btn { 
+            padding: 8px 18px; 
+            border-radius: 20px; 
+            border: 1px solid rgba(0, 230, 118, 0.4); 
+            background: rgba(15, 30, 20, 0.8); 
+            color: #e8eaed; 
+            font-size: 14px; 
+            font-weight: 500; 
+            cursor: pointer; 
+            backdrop-filter: blur(4px);
+            transition: all 0.25s ease;
+        }
+        .pill-btn:hover { background: #00e676; color: #000; box-shadow: 0 0 15px #00e676; }
 
         .shortcuts { display: flex; gap: 14px; margin-top: 24px; flex-wrap: wrap; justify-content: center; max-width: 600px; }
-        .shortcut-item { width: 100px; height: 100px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; color: inherit; cursor: pointer; transition: transform 0.2s; }
-        .shortcut-item:hover { background: rgba(128,128,128,0.12); transform: translateY(-3px); }
-        .shortcut-circle { width: 48px; height: 48px; border-radius: 50%; background: #f1f3f4; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; font-size: 20px; font-weight: bold; }
-        .shortcut-title { font-size: 13px; }
+        .shortcut-item { width: 100px; height: 100px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; color: #fff; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+        .shortcut-item:hover { background: rgba(0, 230, 118, 0.18); transform: translateY(-3px); }
+        .shortcut-circle { width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, 0.9); display: flex; align-items: center; justify-content: center; margin-bottom: 8px; font-size: 20px; font-weight: bold; box-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        .shortcut-title { font-size: 13px; text-shadow: 0 1px 4px #000; }
 
-        /* Dr. Doom Animated Widget */
-        .doom-widget {
-            position: fixed;
-            bottom: 20px;
-            left: 25px;
-            z-index: 1500;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            animation: floatDoom 3.5s ease-in-out infinite;
-            user-select: none;
-        }
-
-        @keyframes floatDoom {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-
-        .doom-mask-svg {
-            width: 65px;
-            height: 75px;
-            filter: drop-shadow(0 4px 10px rgba(0, 200, 83, 0.4));
-            transition: transform 0.3s ease, filter 0.3s ease;
-        }
-
-        .doom-widget:hover .doom-mask-svg {
-            transform: scale(1.1);
-            filter: drop-shadow(0 0 18px rgba(0, 255, 102, 0.9));
-        }
-
-        .doom-eye { animation: eyePulse 2s infinite alternate; }
-
-        @keyframes eyePulse {
-            0% { fill: #00c853; filter: drop-shadow(0 0 2px #00e676); }
-            100% { fill: #b9f6ca; filter: drop-shadow(0 0 8px #00ff66); }
-        }
-
-        .doom-speech {
-            background: #102418;
-            color: #00e676;
-            border: 1px solid #00e676;
-            padding: 8px 14px;
-            border-radius: 14px;
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 0.5px;
-            box-shadow: 0 0 12px rgba(0, 230, 118, 0.3);
-        }
-
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; z-index: 2000; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); align-items: center; justify-content: center; z-index: 2000; }
         .modal-overlay.active { display: flex; }
-        .modal-box { background: #fff; color: #202124; padding: 24px; border-radius: 20px; width: 90%; max-width: 360px; text-align: center; }
+        .modal-box { background: #102016; color: #fff; border: 1px solid #00e676; padding: 24px; border-radius: 20px; width: 90%; max-width: 360px; text-align: center; box-shadow: 0 0 25px rgba(0, 230, 118, 0.4); }
         .modal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0; }
-        .modal-card { display: flex; flex-direction: column; align-items: center; padding: 14px; border-radius: 12px; background: #f1f3f4; text-decoration: none; color: #202124; font-weight: 500; }
+        .modal-card { display: flex; flex-direction: column; align-items: center; padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.08); text-decoration: none; color: #fff; font-weight: 500; }
+        .modal-card:hover { background: rgba(0, 230, 118, 0.25); }
         .modal-card span { font-size: 26px; margin-bottom: 6px; }
-        .close-btn { padding: 8px 20px; border-radius: 20px; border: none; background: #1a73e8; color: #fff; cursor: pointer; }
+        .close-btn { padding: 8px 20px; border-radius: 20px; border: none; background: #00e676; color: #000; font-weight: bold; cursor: pointer; }
         
-        footer { display: flex; justify-content: flex-end; padding: 16px 20px; gap: 10px; }
-        .customize-btn { padding: 8px 16px; border-radius: 20px; border: none; background: #e8f0fe; color: #1967d2; font-weight: 500; cursor: pointer; }
+        footer { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; }
+        .doom-tag { font-size: 12px; color: #00e676; letter-spacing: 1px; font-weight: bold; text-shadow: 0 0 8px #00e676; }
+        .customize-btn { padding: 8px 16px; border-radius: 20px; border: 1px solid #00e676; background: rgba(0, 230, 118, 0.15); color: #00e676; font-weight: 500; cursor: pointer; }
+        .customize-btn:hover { background: #00e676; color: #000; }
     </style>
 </head>
 <body>
-    <canvas id="doom-canvas"></canvas>
+    <!-- Background Fight Visuals -->
+    <div class="doom-bg-layer" id="bg-layer"></div>
+    <div class="bg-overlay"></div>
+    <canvas id="fight-canvas"></canvas>
 
     <header>
         <a href="https://google.com">Gmail</a>
@@ -152,23 +152,17 @@
         <div class="logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
         <form class="search-container" action="https://google.com" method="GET">
             <span>🔍</span>
-            <input type="text" name="q" class="search-input" placeholder="Search Google or command Latveria..." autocomplete="off">
+            <input type="text" name="q" class="search-input" placeholder="Search Google or type a URL" autocomplete="off">
         </form>
 
         <div class="quick-pills">
             <button class="pill-btn" onclick="toggleApps()">📱 All Apps</button>
             <button class="pill-btn" onclick="openModal('music-modal')">🎵 Music</button>
             <button class="pill-btn" onclick="openModal('games-modal')">🎮 Games</button>
-            <button class="pill-btn" onclick="toggleDoomMode()">⚡ Doom Aura</button>
+            <button class="pill-btn" onclick="triggerBlast()">💥 Energy Blast</button>
         </div>
 
         <div class="shortcuts" id="shortcuts">
             <a href="https://youtube.com" class="shortcut-item"><div class="shortcut-circle" style="color:red">▶</div><span class="shortcut-title">YouTube</span></a>
             <a href="https://whatsapp.com" class="shortcut-item"><div class="shortcut-circle" style="color:green">W</div><span class="shortcut-title">WhatsApp</span></a>
             <a href="https://instagram.com" class="shortcut-item"><div class="shortcut-circle" style="color:#E1306C">IG</div><span class="shortcut-title">Instagram</span></a>
-            <div class="shortcut-item" onclick="addShortcut()"><div class="shortcut-circle">+</div><span class="shortcut-title">Add shortcut</span></div>
-        </div>
-    </main>
-
-    <!-- Dr. Doom Floating Mask Widget -->
-    <div class="doom-widget" onclick="toggleDoomMode()" title="Click to activate Doom Power!">
